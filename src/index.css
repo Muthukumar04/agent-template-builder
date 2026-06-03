@@ -1,0 +1,399 @@
+/**
+ * Global stylesheet — mirrors the Kissflow production design system
+ * (see kf-xg-frontend/base/web/src/styles/variables/*.css and classes.css).
+ *
+ * - CSS variables (`--kf-color-*`, `--kf-space-*`, etc.) match the production names
+ *   so component CSS lifted from the FE will work without renaming.
+ * - Typography utility classes (`base`, `smallplus`, `tiny`, `h4`/`h5`/`h6`,
+ *   each with `400` / `600` weight variants) match production class names.
+ * - Inter is the font of record; the entire product uses it.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+ * Design tokens — direct port from kf-xg-frontend/base/web/src/styles/variables/
+ * ============================================================ */
+:root {
+	/* Font family */
+	--kf-font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+	--kf-font-weight-regular: 400;
+	--kf-font-weight-medium: 500;
+	--kf-font-weight-semibold: 600;
+
+	/* Font sizes (px) */
+	--kf-font-size-10: 10px;
+	--kf-font-size-11: 11px;
+	--kf-font-size-12: 12px;
+	--kf-font-size-13: 13px;
+	--kf-font-size-14: 14px;
+	--kf-font-size-15: 15px;
+	--kf-font-size-16: 16px;
+	--kf-font-size-18: 18px;
+	--kf-font-size-20: 20px;
+	--kf-font-size-24: 24px;
+	--kf-font-size-28: 28px;
+	--kf-font-size-32: 32px;
+	--kf-font-size-36: 36px;
+
+	/* Spacing (px) */
+	--kf-space-2: 2px;
+	--kf-space-4: 4px;
+	--kf-space-6: 6px;
+	--kf-space-8: 8px;
+	--kf-space-10: 10px;
+	--kf-space-12: 12px;
+	--kf-space-16: 16px;
+	--kf-space-18: 18px;
+	--kf-space-20: 20px;
+	--kf-space-24: 24px;
+	--kf-space-28: 28px;
+	--kf-space-32: 32px;
+	--kf-space-36: 36px;
+	--kf-space-40: 40px;
+	--kf-space-48: 48px;
+
+	/* Primary brand */
+	--kf-color-primary-100: #eef5ff;
+	--kf-color-primary-200: #deeaff;
+	--kf-color-primary-300: #acccff;
+	--kf-color-primary-400: #69a3ff;
+	--kf-color-primary-500: #0565ff;
+	--kf-color-primary-600: #003c9c;
+	--kf-color-primary-700: #002157;
+	--kf-color-primary-800: #000711;
+
+	/* Neutral gray scale */
+	--kf-color-gray-100: #f7f8fa;
+	--kf-color-gray-200: #f0f3f7;
+	--kf-color-gray-200-dark: #e8ecf2;
+	--kf-color-gray-300: #d8dce5;
+	--kf-color-gray-400: #afb7c7;
+	--kf-color-gray-500: #8b95a9;
+	--kf-color-gray-600: #717d91;
+	--kf-color-gray-700: #545c6b;
+	--kf-color-gray-800: #454a52;
+	--kf-color-gray-900: #292b2f;
+	--kf-color-gray-999: #151617;
+
+	/* Aliases used by ported production CSS */
+	--gray-100: var(--kf-color-gray-100);
+	--gray-200: var(--kf-color-gray-200);
+	--gray-200-dark: var(--kf-color-gray-200-dark);
+	--gray-300: var(--kf-color-gray-300);
+	--gray-400: var(--kf-color-gray-400);
+	--gray-500: var(--kf-color-gray-500);
+	--gray-600: var(--kf-color-gray-600);
+	--gray-700: var(--kf-color-gray-700);
+	--gray-800: var(--kf-color-gray-800);
+	--gray-900: var(--kf-color-gray-900);
+
+	/* Surfaces */
+	--kf-color-white: #ffffff;
+	--kf-color-bg-white: #ffffff;
+	--kf-color-bg-gray: #f5f7fa;
+	--kf-color-overlay-gray: rgba(21, 22, 23, 0.8);
+
+	/* Secondary palette (mapped Color1..10) */
+	--kf-color-secondary-one-100:   #f2f9f2; --kf-color-secondary-one-200:   #d9eed8; --kf-color-secondary-one-500:   #4aa147;
+	--kf-color-secondary-two-100:   #fcf2f9; --kf-color-secondary-two-200:   #f6d9ed; --kf-color-secondary-two-500:   #d341a5;
+	--kf-color-secondary-three-100: #fefaee; --kf-color-secondary-three-200: #fdf0cc; --kf-color-secondary-three-500: #eeb209;
+	--kf-color-secondary-four-100:  #fdf3f2; --kf-color-secondary-four-200:  #f9dad9; --kf-color-secondary-four-500:  #df4440;
+	--kf-color-secondary-five-100:  #fef7f0; --kf-color-secondary-five-200:  #fde6d2; --kf-color-secondary-five-500:  #f58220;
+	--kf-color-secondary-six-100:   #f5f5fd; --kf-color-secondary-six-200:   #e2e2f8; --kf-color-secondary-six-500:   #6e6edb;
+	--kf-color-secondary-seven-100: #ecfdff; --kf-color-secondary-seven-200: #c5fafe; --kf-color-secondary-seven-500: #05c2cf;
+	--kf-color-secondary-eight-100: #eefafe; --kf-color-secondary-eight-200: #cbefff; --kf-color-secondary-eight-500: #03adf3;
+	--kf-color-secondary-nine-100:  #fff4f5; --kf-color-secondary-nine-200:  #ffdfde; --kf-color-secondary-nine-500:  #ff6060;
+	--kf-color-secondary-ten-100:   #fff5ec; --kf-color-secondary-ten-200:   #fee0c3; --kf-color-secondary-ten-500:   #ce6603;
+
+	/* Text colors (semantic) */
+	--text-gray-100: var(--kf-color-gray-400);
+	--text-gray-200: var(--kf-color-gray-500);
+	--text-gray-300: var(--kf-color-gray-700);
+	--text-gray-400: var(--kf-color-gray-900);
+	--text-gray-500: var(--kf-color-gray-999);
+	--text-blue:     var(--kf-color-primary-500);
+	--text-white:    #ffffff;
+	--text-white-inverse: #ffffff;
+
+	/* Shadows */
+	--kf-shadow-100:     0 1px 4px 0 rgba(41,43,47,0.16);
+	--kf-shadow-100-top: 0 -1px 4px 0 rgba(41,43,47,0.16);
+	--kf-shadow-200:     0 2px 6px 0 rgba(41,43,47,0.16);
+	--kf-shadow-300:     0 2px 12px 0 rgba(41,43,47,0.16);
+	--kf-shadow-500:     0 2px 16px 0 rgba(41,43,47,0.16);
+}
+
+/* ============================================================
+ * Reset / base
+ * ============================================================ */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	font-family: var(--kf-font-family);
+	font-size: 14px;
+	line-height: 1.57;
+	color: var(--text-gray-400);
+	background-color: var(--kf-color-bg-gray);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+	min-height: 100vh;
+}
+
+button, input, textarea, select {
+	font-family: inherit;
+}
+
+/* ============================================================
+ * Typography utility classes — verbatim ports of production names
+ * (kf-xg-frontend/base/web/src/styles/classes.css)
+ *
+ * Each base name has 400 (regular) and 600 (semibold) variants.
+ * Production accepts both hyphen and non-hyphen forms — we provide both.
+ *
+ * IMPORTANT: these classes set size/weight/line-height ONLY. Color is
+ * applied by `text-*` Tailwind utilities so consumers can mix freely
+ * (e.g. `class="small600 text-primary-700"`). Default color comes from
+ * the body `color: var(--text-gray-400)` declaration.
+ * ============================================================ */
+@layer utilities {
+	/* base = body 14px */
+	.base, .base400, .base-400, .base600, .base-600 {
+		font-size: var(--kf-font-size-14); line-height: 1.57; letter-spacing: -0.1px;
+	}
+	.base, .base600, .base-600 { font-weight: var(--kf-font-weight-medium); }
+	.base400, .base-400 { font-weight: var(--kf-font-weight-regular); }
+	.base600, .base-600 { font-weight: var(--kf-font-weight-semibold); }
+
+	/* baseplus = 15px lead body */
+	.baseplus, .baseplus400, .baseplus-400, .baseplus600, .baseplus-600 {
+		font-size: var(--kf-font-size-15); line-height: 1.47;
+	}
+	.baseplus { font-weight: var(--kf-font-weight-medium); }
+	.baseplus400, .baseplus-400 { font-weight: var(--kf-font-weight-regular); }
+	.baseplus600, .baseplus-600 { font-weight: var(--kf-font-weight-semibold); }
+
+	/* smallplus = 13px label/meta */
+	.smallplus, .smallplus400, .smallplus-400, .smallplus600, .smallplus-600 {
+		font-size: var(--kf-font-size-13); line-height: 1.54;
+	}
+	.smallplus { font-weight: var(--kf-font-weight-medium); }
+	.smallplus400, .smallplus-400 { font-weight: var(--kf-font-weight-regular); }
+	.smallplus600, .smallplus-600 { font-weight: var(--kf-font-weight-semibold); }
+
+	/* small = 12px compact */
+	.small, .small400, .small-400, .small600, .small-600 {
+		font-size: var(--kf-font-size-12); line-height: 1.67;
+	}
+	.small { font-weight: var(--kf-font-weight-medium); }
+	.small400, .small-400 { font-weight: var(--kf-font-weight-regular); }
+	.small600, .small-600 { font-weight: var(--kf-font-weight-semibold); }
+
+	/* tiny = 11px caption */
+	.tiny, .tiny400, .tiny-400, .tiny600, .tiny-600 {
+		font-size: var(--kf-font-size-11); line-height: 1.64;
+	}
+	.tiny { font-weight: var(--kf-font-weight-medium); }
+	.tiny400, .tiny-400 { font-weight: var(--kf-font-weight-regular); }
+	.tiny600, .tiny-600 { font-weight: var(--kf-font-weight-semibold); }
+
+	/* micro = 10px */
+	.micro {
+		font-size: var(--kf-font-size-10); line-height: 1.2;
+		font-weight: var(--kf-font-weight-medium);
+	}
+
+	/* headings */
+	.h6, .h6400, .h6-400, .h6600, .h6-600 {
+		font-size: var(--kf-font-size-16); line-height: 1.63;
+	}
+	.h6 { font-weight: var(--kf-font-weight-medium); }
+	.h6400, .h6-400 { font-weight: var(--kf-font-weight-regular); }
+	.h6600, .h6-600 { font-weight: var(--kf-font-weight-semibold); }
+	.h5, .h5400, .h5-400, .h5600, .h5-600 {
+		font-size: var(--kf-font-size-18); line-height: 1.56;
+	}
+	.h5 { font-weight: var(--kf-font-weight-medium); }
+	.h5400, .h5-400 { font-weight: var(--kf-font-weight-regular); }
+	.h5600, .h5-600 { font-weight: var(--kf-font-weight-semibold); }
+	.h4, .h4400, .h4-400, .h4600, .h4-600 {
+		font-size: var(--kf-font-size-20); line-height: 1.5;
+	}
+	.h4 { font-weight: var(--kf-font-weight-medium); }
+	.h4400, .h4-400 { font-weight: var(--kf-font-weight-regular); }
+	.h4600, .h4-600 { font-weight: var(--kf-font-weight-semibold); }
+	.h3, .h3400, .h3-400, .h3600, .h3-600 {
+		font-size: var(--kf-font-size-24); line-height: 1.33;
+	}
+	.h3 { font-weight: var(--kf-font-weight-medium); }
+	.h3400, .h3-400 { font-weight: var(--kf-font-weight-regular); }
+	.h3600, .h3-600 { font-weight: var(--kf-font-weight-semibold); }
+
+	/* Default text color for typography classes — uses `:where()` so the
+	   selector has zero specificity. Any `text-*` Tailwind utility on the
+	   element wins easily (no `!important` needed). */
+	:where(.base, .base400, .base-400, .base600, .base-600,
+	       .smallplus, .smallplus400, .smallplus-400, .smallplus600, .smallplus-600,
+	       .h6, .h6400, .h6-400, .h6600, .h6-600,
+	       .h5, .h5400, .h5-400, .h5600, .h5-600,
+	       .h4, .h4400, .h4-400, .h4600, .h4-600,
+	       .h3, .h3400, .h3-400, .h3600, .h3-600) {
+		color: var(--text-gray-400);
+	}
+	:where(.baseplus, .baseplus400, .baseplus-400, .baseplus600, .baseplus-600) {
+		color: var(--text-gray-500);
+	}
+	:where(.small, .small400, .small-400, .small600, .small-600) {
+		color: var(--text-gray-300);
+	}
+	:where(.tiny, .tiny400, .tiny-400, .tiny600, .tiny-600, .micro) {
+		color: var(--text-gray-200);
+	}
+
+	/* Elevation utilities — production's .shadow-{2,4,8,12,16}dp */
+	.shadow-2dp { box-shadow: var(--kf-shadow-100); }
+	.shadow-4dp { box-shadow: var(--kf-shadow-200); }
+	.shadow-8dp { box-shadow: var(--kf-shadow-300); }
+	.shadow-12dp { box-shadow: var(--kf-shadow-300); }
+	.shadow-16dp { box-shadow: var(--kf-shadow-500); }
+	.shadow-16dp-hover:hover { box-shadow: var(--kf-shadow-500); }
+	.shadow-4dp-hover:hover { box-shadow: var(--kf-shadow-200); }
+
+	/* Text ellipsis helpers (single + multi-line clamp) */
+	.ellipsis {
+		overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+	}
+	.ellipsis2, .ellipsis3, .ellipsis4 {
+		display: -webkit-box; -webkit-box-orient: vertical;
+		overflow: hidden; word-break: break-word;
+	}
+	.ellipsis2 { -webkit-line-clamp: 2; }
+	.ellipsis3 { -webkit-line-clamp: 3; }
+	.ellipsis4 { -webkit-line-clamp: 4; }
+}
+
+/* ============================================================
+ * Custom scrollbar — discreet, matches Kissflow product
+ * ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--kf-color-gray-300); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--kf-color-gray-400); }
+
+/* ============================================================
+ * Component-level keyframes (production parity)
+ * ============================================================ */
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+	0% { background-position: -200% 0; }
+	100% { background-position: 200% 0; }
+}
+
+/* Skeleton — production has this everywhere for loading states */
+.skeleton {
+	background: linear-gradient(
+		90deg,
+		var(--kf-color-gray-200) 25%,
+		var(--kf-color-gray-300) 50%,
+		var(--kf-color-gray-200) 75%
+	);
+	background-size: 200% 100%;
+	animation: shimmer 1.5s ease-in-out infinite;
+	border-radius: 4px;
+}
+
+/* Focus visibility — production hides outline and uses shadow rings on inputs/buttons */
+:focus { outline: none; }
+:focus-visible { outline: none; }
+
+/* Prompt editor (preserved from previous build for the SystemPromptEditor) */
+.prompt-editor {
+	min-height: 160px;
+	padding: var(--kf-space-12);
+	border: 1px solid var(--kf-color-gray-300);
+	border-radius: 4px;
+	font-family: var(--kf-font-family);
+	font-size: var(--kf-font-size-14);
+	line-height: 1.7;
+	outline: none;
+	transition: border-color 0.18s, box-shadow 0.18s;
+	white-space: pre-wrap;
+	word-break: break-word;
+	background-color: var(--kf-color-white);
+	color: var(--text-gray-400);
+}
+.prompt-editor:focus {
+	border-color: var(--kf-color-primary-500);
+	box-shadow: 0 0 0 2px var(--kf-color-primary-300);
+}
+.prompt-editor:empty::before {
+	content: attr(data-placeholder);
+	color: var(--kf-color-gray-400);
+	pointer-events: none;
+}
+.prompt-editor .chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 1px var(--kf-space-8);
+	margin: 0 var(--kf-space-2);
+	border-radius: 4px;
+	background: var(--kf-color-primary-200);
+	color: var(--kf-color-primary-700);
+	font-size: var(--kf-font-size-13);
+	font-weight: 500;
+	line-height: 1.6;
+	user-select: all;
+	vertical-align: baseline;
+}
+
+/* Range slider — used in LLMConfigEditor temperature picker */
+input[type='range'].temperature-slider {
+	-webkit-appearance: none;
+	appearance: none;
+	outline: none;
+}
+input[type='range'].temperature-slider::-webkit-slider-runnable-track,
+input[type='range'].temperature-slider::-moz-range-track {
+	background: transparent;
+	height: 6px;
+}
+input[type='range'].temperature-slider::-webkit-slider-thumb,
+input[type='range'].temperature-slider::-moz-range-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 9999px;
+	background: #ffffff;
+	border: 2px solid var(--kf-color-primary-500);
+	box-shadow: 0 1px 4px rgba(5, 101, 255, 0.35), 0 0 0 4px rgba(5, 101, 255, 0.08);
+	cursor: pointer;
+	transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+	margin-top: -5px;
+}
+input[type='range'].temperature-slider:hover::-webkit-slider-thumb,
+input[type='range'].temperature-slider:hover::-moz-range-thumb {
+	transform: scale(1.1);
+	box-shadow: 0 2px 8px rgba(5, 101, 255, 0.5), 0 0 0 6px rgba(5, 101, 255, 0.12);
+}
